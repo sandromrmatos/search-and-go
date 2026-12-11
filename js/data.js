@@ -4469,41 +4469,37 @@ export const WEEKLY_MISSIONS = [
    Set missions
 
    Two ladders, each opening a set one rarity at a time, plus the one-rung
-   exclusive ladder. Every rung wants a number of creatures registered from the
-   *previous* set *and* an amount of total player XP, so a set cannot be rushed
-   by a single very active week: Elemental Awakening opens Galactic Adventures,
-   and Galactic Adventures opens Temporal Rift.
-
-   `requireXp` is deliberately total lifetime XP rather than a player level:
-   levels are a coarse, front-loaded curve, and XP keeps the gate meaningful
-   past the level cap.
+   exclusive ladder. Every rung only wants a number of creatures registered from
+   the *previous* set — there is no XP gate: Elemental Awakening opens Galactic
+   Adventures, Galactic Adventures opens Temporal Rift, and Temporal Rift opens
+   Crystal Canopy.
 
    `unlockGalacticRarity` / `unlockTemporalRarity` are applied on claim, which is
    what puts those creatures into the spawn pools. They never reset.
    --------------------------------------------------------------- */
 export const SET_MISSIONS = [
   {
-    id: 'ga1', kind: 'registeredInSet', set: SET_NAME, target: 65, requireXp: 10_000,
+    id: 'ga1', kind: 'registeredInSet', set: SET_NAME, target: 65,
     xp: 25, dust: 250, unlockGalacticRarity: 1,
     label: `Register 65 creatures from ${SET_NAME}`
   },
   {
-    id: 'ga2', kind: 'registeredInSet', set: SET_NAME, target: 70, requireXp: 13_000,
+    id: 'ga2', kind: 'registeredInSet', set: SET_NAME, target: 70,
     xp: 40, dust: 400, unlockGalacticRarity: 2,
     label: `Register 70 creatures from ${SET_NAME}`
   },
   {
-    id: 'ga3', kind: 'registeredInSet', set: SET_NAME, target: 75, requireXp: 18_000,
+    id: 'ga3', kind: 'registeredInSet', set: SET_NAME, target: 75,
     xp: 60, dust: 600, unlockGalacticRarity: 3,
     label: `Register 75 creatures from ${SET_NAME}`
   },
   {
-    id: 'ga4', kind: 'registeredInSet', set: SET_NAME, target: 77, requireXp: 22_000,
+    id: 'ga4', kind: 'registeredInSet', set: SET_NAME, target: 77,
     xp: 80, dust: 800, unlockGalacticRarity: 4,
     label: `Register 77 creatures from ${SET_NAME}`
   },
   {
-    id: 'ga5', kind: 'registeredInSet', set: SET_NAME, target: 79, requireXp: 25_000,
+    id: 'ga5', kind: 'registeredInSet', set: SET_NAME, target: 79,
     xp: 150, dust: 1500, unlockGalacticRarity: 5,
     items: { breeding_center: 1 },
     grantEgg: MYTHICAL_EGG_TYPE,
@@ -4512,31 +4508,30 @@ export const SET_MISSIONS = [
   /**
    * The Temporal Rift ladder. Same shape as the one above, one set further along:
    * it counts Galactic Adventures registrations, so a player has to have worked
-   * through the second set before the third opens at all. The XP gates carry on
-   * from where the Galactic ladder left off.
+   * through the second set before the third opens at all.
    */
   {
-    id: 'tr1', kind: 'registeredInSet', set: GALACTIC_SET_NAME, target: 65, requireXp: 24_000,
+    id: 'tr1', kind: 'registeredInSet', set: GALACTIC_SET_NAME, target: 65,
     xp: 30, dust: 300, unlockTemporalRarity: 1,
     label: `Register 65 creatures from ${GALACTIC_SET_NAME}`
   },
   {
-    id: 'tr2', kind: 'registeredInSet', set: GALACTIC_SET_NAME, target: 70, requireXp: 27_000,
+    id: 'tr2', kind: 'registeredInSet', set: GALACTIC_SET_NAME, target: 70,
     xp: 45, dust: 450, unlockTemporalRarity: 2,
     label: `Register 70 creatures from ${GALACTIC_SET_NAME}`
   },
   {
-    id: 'tr3', kind: 'registeredInSet', set: GALACTIC_SET_NAME, target: 73, requireXp: 30_000,
+    id: 'tr3', kind: 'registeredInSet', set: GALACTIC_SET_NAME, target: 73,
     xp: 65, dust: 650, unlockTemporalRarity: 3,
     label: `Register 73 creatures from ${GALACTIC_SET_NAME}`
   },
   {
-    id: 'tr4', kind: 'registeredInSet', set: GALACTIC_SET_NAME, target: 75, requireXp: 33_000,
+    id: 'tr4', kind: 'registeredInSet', set: GALACTIC_SET_NAME, target: 75,
     xp: 85, dust: 850, unlockTemporalRarity: 4,
     label: `Register 75 creatures from ${GALACTIC_SET_NAME}`
   },
   {
-    id: 'tr5', kind: 'registeredInSet', set: GALACTIC_SET_NAME, target: 77, requireXp: 38_000,
+    id: 'tr5', kind: 'registeredInSet', set: GALACTIC_SET_NAME, target: 77,
     xp: 175, dust: 1750, unlockTemporalRarity: 5,
     items: { mysterious_incense: 1 },
     grantEgg: CHROMARION_EGG_TYPE,
@@ -4549,33 +4544,33 @@ export const SET_MISSIONS = [
    * full is its own rung, and pays the third mythical.
    */
   {
-    id: 'cc1', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 60, requireXp: 42_000,
+    id: 'cc1', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 60,
     xp: 35, dust: 350, unlockCrystalRarity: 1,
     label: `Register 60 creatures from ${TEMPORAL_SET_NAME}`
   },
   {
-    id: 'cc2', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 64, requireXp: 46_000,
+    id: 'cc2', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 64,
     xp: 50, dust: 500, unlockCrystalRarity: 2,
     label: `Register 64 creatures from ${TEMPORAL_SET_NAME}`
   },
   {
-    id: 'cc3', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 67, requireXp: 50_000,
+    id: 'cc3', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 67,
     xp: 70, dust: 700, unlockCrystalRarity: 3,
     label: `Register 67 creatures from ${TEMPORAL_SET_NAME}`
   },
   {
-    id: 'cc4', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 69, requireXp: 54_000,
+    id: 'cc4', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 69,
     xp: 90, dust: 900, unlockCrystalRarity: 4,
     label: `Register 69 creatures from ${TEMPORAL_SET_NAME}`
   },
   {
-    id: 'cc5', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 71, requireXp: 58_000,
+    id: 'cc5', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 71,
     xp: 200, dust: 2000, unlockCrystalRarity: 5,
     items: { set_incense: 1 },
     label: `Register 71 creatures from ${TEMPORAL_SET_NAME}`
   },
   {
-    id: 'cc6', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 74, requireXp: 62_000,
+    id: 'cc6', kind: 'registeredInSet', set: TEMPORAL_SET_NAME, target: 74,
     xp: 200, dust: 2000,
     grantEgg: AETHERAVE_EGG_TYPE,
     label: `Register all 74 creatures in ${TEMPORAL_SET_NAME}`
@@ -4583,11 +4578,10 @@ export const SET_MISSIONS = [
   /**
    * The exclusive ladder. Filling in the first wave of Exclusives opens the
    * second, which is the only way those creatures enter the Collection or the
-   * exclusive raid and 15 km egg pools. No XP gate: getting 19 raid-only
-   * creatures registered is the work.
+   * exclusive raid and 15 km egg pools.
    */
   {
-    id: 'ex1', kind: 'registeredInSet', set: EXCLUSIVE_SET_NAME, target: 19, requireXp: 0,
+    id: 'ex1', kind: 'registeredInSet', set: EXCLUSIVE_SET_NAME, target: 19,
     xp: 50, dust: 500, unlockExclusiveSet: true,
     label: `Register 19 ${EXCLUSIVE_SET_NAME} creatures`
   }
